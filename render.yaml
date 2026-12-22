@@ -1,0 +1,18 @@
+# Render Blueprint: describes the web service and the disk that holds the data.
+services:
+  - type: web
+    name: open-mic-night
+    runtime: node
+    plan: starter # the free plan sleeps and can't keep a disk
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: open-mic-data
+      mountPath: /data
+      sizeGB: 1

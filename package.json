@@ -1,0 +1,28 @@
+{
+  "name": "open-mic-night",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Room-based live queue for open mic nights",
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "qrcode": "^1.5.4",
+    "sortablejs": "^1.15.7"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}
