@@ -4,7 +4,7 @@ A live queue for open mic nights. The host runs the show from a phone, a laptop 
 
 ## Host guide
 
-1. **On your phone**, open the site and tap **Create room**. Your phone is now the remote.
+1. **On your phone number**, open the site and tap **Create room**. Your phone is now the remote.
 2. **On the laptop**, open the same site, enter the 4-letter code and choose **Show on projector**. Connect the HDMI cord and click **Full screen**. This page has no controls, so mirroring is safe.
 3. **Run the show:** tap **Start**, then **Next** after each act.
    - Drag the lines beside a name to reorder.
