@@ -48,6 +48,10 @@ Don't use the free plan for a real show: it sleeps when idle and loses its data.
 | `DATA_DIR` | Folder for the database. Must be on the disk (`/data` on Render). |
 | `PUBLIC_URL` | Optional. Fixed address for QR codes, such as `https://openmic.example.com`. |
 
+## Christmas theme
+
+The holiday look lives in `public/christmas.css` and `public/christmas/`. To go back to the regular look, delete the `christmas.css` line from each of the five HTML files in `public/`.
+
 ## How it's built
 
 One Express server with a SQLite file, and plain HTML, CSS and JavaScript pages in `public/`. Queue rules are in `server/rooms.js`, link and text checks in `server/validate.js`, and live updates in `server/live.js`. Run only one copy of the server: live updates and the database aren't shared between copies.

@@ -1,0 +1,97 @@
+/* Christmas theme. Loaded after styles.css on every page.
+   To take it down, delete the christmas.css <link> line from each HTML page. */
+:root {
+  --curtain: #0c2e1f;
+  --velvet: #154330;
+  --seam: #3b7a59;
+  --light: #fffaf0;
+  --dim: #bcd6c5;
+  --spot: #ffd36b;
+  --bad: #ffb8ab;
+  --santa: #b3162a;
+  --candy: repeating-linear-gradient(135deg, #fffaf0 0 .6rem, #d3202f .6rem 1.2rem);
+}
+
+/* ---------- phone pages ---------- */
+body:has(.page) {
+  background:
+    url(/christmas/lights.svg) top center / auto 3.25rem repeat-x,
+    url(/christmas/scene.svg) bottom center / 15rem auto no-repeat,
+    url(/christmas/snow.svg) bottom / 100% 3.5rem no-repeat,
+    var(--curtain);
+}
+.page { padding-top: 4rem; padding-bottom: 17rem; }
+
+.btn { background: #c9182d; border-color: #c9182d; color: #fff; }
+.btn.quiet { background: transparent; border-color: var(--seam); color: var(--light); }
+.notice .btn.quiet, .dialog .btn.quiet { border-color: #6aa586; }
+input[type=text], textarea { background: #071d13; }
+input::placeholder, textarea::placeholder { color: #8fb39e; }
+.linkbox { background: #071d13; }
+.toast, .toast button { color: #3a0a10; }
+.dialog::backdrop { background: #03110bcc; }
+
+/* Santa-suit red, with white fur trim along the top and bottom. */
+.spotlight {
+  position: relative; overflow: hidden; padding-block: 2.3rem 2.1rem;
+  background: radial-gradient(120% 130% at 50% -10%, #d0283a 0%, var(--santa) 50%, #850d1d 100%);
+}
+.spotlight::before, .spotlight::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 1.1rem;
+  background: radial-gradient(circle at 50% 0, var(--light) 1rem, transparent 1.05rem) top center / 1.5rem 1.1rem repeat-x;
+}
+.spotlight::before { top: 0; }
+.spotlight::after { bottom: 0; transform: scaleY(-1); }
+.spotlight .dimmed { color: #ffdfd9; }
+.spotlight .link, .spotlight .btn.quiet { border-color: #ffc9c2; }
+
+/* Queue numbers hang as ornaments. */
+.act.numbered { grid-template-columns: 2.5rem minmax(0, 1fr); }
+.act.numbered > .num, .screen .later b {
+  position: relative; display: inline-grid; place-items: center; border-radius: 50%; color: #fff;
+  background: radial-gradient(circle at 32% 28%, #ff9a94 0 8%, #c9182d 30%, #a01022 100%);
+}
+.act.numbered > .num { width: 2rem; height: 2rem; font-size: 1rem; line-height: 1; }
+.act.numbered:nth-child(even) > .num, .screen .later li:nth-child(even) b {
+  background: radial-gradient(circle at 32% 28%, #b9f0c9 0 8%, #1f7f49 30%, #14653a 100%);
+}
+.act.numbered > .num::before {
+  content: ''; position: absolute; top: -.22rem; width: .5rem; height: .3rem; border-radius: 2px; background: var(--spot);
+}
+
+/* ---------- projector ---------- */
+.screen .main {
+  position: relative; isolation: isolate; overflow: hidden; padding-top: 9.5vh; gap: 3vh;
+  background:
+    url(/christmas/lights.svg) top left / auto 7.5vh repeat-x,
+    radial-gradient(75% 85% at 38% 8%, #2f7f56 0%, #1a5539 42%, #0f3a27 74%, var(--curtain) 100%);
+}
+.screen .main::after {
+  content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: 45vh;
+  background: url(/christmas/scene.svg) right 1.5vw bottom / auto 43vh no-repeat, url(/christmas/snow.svg) bottom / 100% 9vh no-repeat;
+}
+/* Names stay clear of the tree. */
+.screen .coming { max-width: 43vw; }
+
+/* Snow moves as one layer, so it stays smooth on older laptops. */
+.screen .main::before {
+  content: ''; position: absolute; z-index: -1; inset: -60vh 0 0; opacity: .6;
+  mask-image: linear-gradient(90deg, transparent 25%, #000 65%); /* keep flakes away from small names */
+  background-size: 34vh 60vh;
+  background-image:
+    radial-gradient(circle at 12% 9%, #fff 0 .35vh, transparent .42vh), radial-gradient(circle at 63% 21%, #fff 0 .5vh, transparent .57vh),
+    radial-gradient(circle at 34% 42%, #fff 0 .28vh, transparent .35vh), radial-gradient(circle at 86% 56%, #fff 0 .4vh, transparent .47vh),
+    radial-gradient(circle at 22% 73%, #fff 0 .5vh, transparent .57vh), radial-gradient(circle at 71% 89%, #fff 0 .3vh, transparent .37vh);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .screen .main::before { animation: snow 22s linear infinite; will-change: transform; }
+  @keyframes snow { to { transform: translateY(60vh); } }
+}
+
+.screen .side {
+  position: relative; padding-left: 3vw;
+  background: radial-gradient(110% 80% at 50% 30%, #cf2638 0%, var(--santa) 55%, #850d1d 100%);
+}
+.screen .side::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 1.1vw; background: var(--candy); }
+.screen .later { gap: .8vh; }
+.screen .later b { width: 4.4vh; height: 4.4vh; min-width: 0; margin-right: 1.4vh; font-size: 2.6vh; line-height: 1; }
